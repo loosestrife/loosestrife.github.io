@@ -721,11 +721,12 @@ class GameController {
       .map((p) => {
         const count = this.countSeesForColor(p.color);
         const col = COLORS[p.color];
-        const capText = p.eliminated
-          ? '💀 EXTINCT'
-          : p.capital
-          ? `👑 ${this.state.sees[p.capital].name}`
-          : '👑 GANKED!';
+        const capBlock = p.eliminated
+          ? `<div class="cap-box"><span class="cap-tag ganked">💀 EXTINCT</span></div>`
+          : `<div class="cap-box">
+               <span class="cap-prefix">Primate of</span>
+               <span class="cap-tag ${p.needsCapital ? 'ganked' : ''}">${p.capital ? `👑 ${this.state.sees[p.capital].name}` : '👑 GANKED!'}</span>
+             </div>`;
         const isActive = !p.eliminated && p.id === activeId && this.state.phase !== 'SETUP';
         return `
           <div class="faction-card ${isActive ? 'active' : ''} ${p.eliminated ? 'eliminated' : ''}" style="--faction-color: ${col.hex}; --faction-light: ${col.light}">
@@ -734,9 +735,9 @@ class GameController {
               <div class="faction-name">${p.name} <span class="role-badge">${p.isHuman ? 'P' : 'AI'}</span></div>
               <div class="faction-meta">
                 <span class="see-count">${count}/${TOTAL_SEES} Sees</span>
-                <span class="cap-tag ${p.needsCapital || p.eliminated ? 'ganked' : ''}">${capText}</span>
               </div>
             </div>
+            ${capBlock}
           </div>
         `;
       })

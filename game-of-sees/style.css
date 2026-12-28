@@ -194,10 +194,33 @@ body {
   color: var(--text);
 }
 
+.cap-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+  flex-shrink: 0;
+  max-width: 44%;
+  line-height: 1.2;
+}
+
+.cap-prefix {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
 .cap-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--parchment);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .cap-tag.ganked {
