@@ -377,9 +377,9 @@ export const INITIAL_SEES = {
     x: 931,
     y: 245,
     radius: 17,
-    initialColor: 'gold',
+    initialColor: 'purple',
     neighbors: ['konigsberg', 'minsk'],
-    region: 'eastern',
+    region: 'baltic',
   },
   minsk: {
     id: 'minsk',
