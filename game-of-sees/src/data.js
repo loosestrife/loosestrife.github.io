@@ -298,7 +298,7 @@ export const INITIAL_SEES = {
     y: 578,
     radius: 25,
     initialColor: 'red',
-    neighbors: ['geneva', 'munich', 'athens'],
+    neighbors: ['geneva', 'munich', 'corinth'],
     region: 'mediterranean',
   },
   vienna: {
@@ -418,14 +418,14 @@ export const INITIAL_SEES = {
     y: 563,
     radius: 17,
     initialColor: 'gold',
-    neighbors: ['vienna', 'kiev', 'constantinople', 'athens'],
+    neighbors: ['vienna', 'kiev', 'constantinople', 'corinth'],
     region: 'eastern',
   },
-  athens: {
-    id: 'athens',
-    name: 'Athens',
-    x: 927,
-    y: 661,
+  corinth: {
+    id: 'corinth',
+    name: 'Corinth',
+    x: 896,
+    y: 656,
     radius: 17,
     initialColor: 'gold',
     neighbors: ['rome', 'sofia', 'constantinople'],
@@ -438,7 +438,7 @@ export const INITIAL_SEES = {
     y: 599,
     radius: 25,
     initialColor: 'gold',
-    neighbors: ['athens', 'sofia'],
+    neighbors: ['corinth', 'sofia'],
     region: 'mediterranean',
   },
 };
