@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game of Sees</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD Bar -->
+    <header id="top-bar">
+      <div id="turn-banner">Welcome to <strong>Game of Sees</strong></div>
+      <div id="top-controls">
+        <button id="end-turn-btn" class="hud-btn end-turn-btn hidden">⏭ End Turn</button>
+        <label class="hud-toggle" title="Automatically resolve CPU vs CPU and CPU vs Local Monkey fights without opening the arena">
+          <input type="checkbox" id="auto-skip-cpu-chk" />
+          <span>Auto-skip CPU fights</span>
+        </label>
+        <button id="mute-btn" class="hud-btn">🔊 Sound</button>
+        <button id="new-game-btn" class="hud-btn">⚙️ Setup / New Game</button>
+      </div>
+    </header>
+
+    <!-- Faction Scoreboard -->
+    <section id="scoreboard"></section>
+
+    <!-- Overworld Map Stage -->
+    <main id="map-stage">
+      <div id="canvas-wrap">
+        <canvas id="overworld-canvas" width="1344" height="756"></canvas>
+        <div id="event-banner" class="hidden"></div>
+      </div>
+      <aside id="side-log">
+        <div class="log-header">📜 Chronicle</div>
+        <ul id="event-log"></ul>
+      </aside>
+    </main>
+
+    <!-- Floating Hover Tooltip -->
+    <div id="map-tooltip" class="hidden"></div>
+  </div>
+
+  <!-- Setup Modal -->
+  <div id="setup-modal" class="modal-overlay">
+    <div class="modal-card setup-card">
+      <h1 class="modal-title">🍌 GAME OF SEES ⛪</h1>
+      <p class="modal-subtitle">
+        Lead your vestmented Primate across Europe! Move one see per turn, brawl local monkeys &amp; rival primates, gank enemy capitals, and claim all <strong>23 Sees</strong> to win.
+      </p>
+
+      <div class="preset-row">
+        <button class="preset-btn" data-preset="1p">1P vs 3 AI</button>
+        <button class="preset-btn" data-preset="2p">2P Hotseat + 2 AI</button>
+        <button class="preset-btn" data-preset="4p">4P Local Hotseat</button>
+        <button class="preset-btn" data-preset="ai">All AI Spectate</button>
+      </div>
+
+      <div class="primate-setup-grid">
+        <div class="primate-setup-card" style="--accent:#dc2626">
+          <img src="assets/sprites/donkey_kong.png" alt="Donkey Kong" />
+          <div class="ps-info">
+            <div class="ps-name">Donkey Kong</div>
+            <div class="ps-sub">Red · Starts at Rome (7 Sees)</div>
+            <div class="ps-desc">Heavy Slam &amp; Rolling Barrel</div>
+          </div>
+          <button class="role-toggle is-human" data-primate="dk">👤 Human</button>
+        </div>
+
+        <div class="primate-setup-card" style="--accent:#eab308">
+          <img src="assets/sprites/cranky_kong.png" alt="Cranky Kong" />
+          <div class="ps-info">
+            <div class="ps-name">Cranky Kong</div>
+            <div class="ps-sub">Gold · Starts at Constantinople (7 Sees)</div>
+            <div class="ps-desc">Orthodox Cane &amp; Swift Barrel</div>
+          </div>
+          <button class="role-toggle is-ai" data-primate="cranky">🤖 AI</button>
+        </div>
+
+        <div class="primate-setup-card" style="--accent:#16a34a">
+          <img src="assets/sprites/diddy_kong.png" alt="Diddy Kong" />
+          <div class="ps-info">
+            <div class="ps-name">Diddy Kong</div>
+            <div class="ps-sub">Green · Starts at Canterbury (1 See)</div>
+            <div class="ps-desc">Fastest Leap &amp; Rapid Barrel</div>
+          </div>
+          <button class="role-toggle is-ai" data-primate="diddy">🤖 AI</button>
+        </div>
+
+        <div class="primate-setup-card" style="--accent:#9333ea">
+          <img src="assets/sprites/dixie_kong.png" alt="Dixie Kong" />
+          <div class="ps-info">
+            <div class="ps-name">Dixie Kong</div>
+            <div class="ps-sub">Purple · Starts at Uppsala (2+3 Sees)</div>
+            <div class="ps-desc">Ponytail Glide · Free Purple/Grey Passage</div>
+          </div>
+          <button class="role-toggle is-ai" data-primate="dixie">🤖 AI</button>
+        </div>
+      </div>
+
+      <div class="rules-summary">
+        <span><strong>Purple/Grey Sees</strong> (Königsberg, Berlin, Copenhagen): Dixie enters without fighting, but cannot make them HQ.</span>
+        <span><strong>Capital Ganked:</strong> Loser of a Primate Duel respawns at their HQ. If your HQ is ganked, you lose a turn consecrating where you stand!</span>
+      </div>
+
+      <button id="start-game-btn" class="primary-btn">Start the Game of Sees!</button>
+    </div>
+  </div>
+
+  <!-- 2D Arcade Brawl Modal -->
+  <div id="brawl-modal" class="modal-overlay hidden">
+    <div class="modal-card brawl-card">
+      <div class="brawl-header">
+        <div id="brawl-title">⚔️ MONASTERY BRAWL</div>
+        <button id="skip-brawl-btn" class="hud-btn hidden">⏭ Skip Brawl</button>
+      </div>
+
+      <div class="brawl-hud">
+        <div class="fighter-bar left">
+          <div class="fighter-label">
+            <span id="brawl-left-name">Donkey Kong</span>
+            <span id="brawl-left-hp-text">115/115</span>
+          </div>
+          <div class="hp-track"><div id="brawl-left-hp" class="hp-fill"></div></div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="fighter-bar right">
+          <div class="fighter-label">
+            <span id="brawl-right-hp-text">75/75</span>
+            <span id="brawl-right-name">Local Monkey</span>
+          </div>
+          <div class="hp-track"><div id="brawl-right-hp" class="hp-fill"></div></div>
+        </div>
+      </div>
+
+      <canvas id="brawl-canvas" width="960" height="520"></canvas>
+      <div id="brawl-controls-hint"></div>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal-overlay hidden">
+    <div class="modal-card victory-card">
+      <img id="victory-sprite" src="" alt="Winner" />
+      <h1 id="victory-name">Donkey Kong Wins!</h1>
+      <p id="victory-sub"></p>
+      <div id="victory-stats"></div>
+      <button id="play-again-btn" class="primary-btn">Play Again</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
