@@ -686,10 +686,12 @@ class GameController {
   }
 
   showVictoryModal(winner) {
+    const capSeeId = winner.capital || winner.startSee;
+    const capName = this.state.sees[capSeeId]?.name || winner.startSee;
     document.getElementById('victory-sprite').src = winner.sprite;
     document.getElementById('victory-name').textContent = `${winner.name} Wins!`;
     document.getElementById('victory-name').style.color = COLORS[winner.color].light;
-    document.getElementById('victory-sub').textContent = `All ${TOTAL_SEES} European Sees bow to the ${winner.title}!`;
+    document.getElementById('victory-sub').textContent = `All ${TOTAL_SEES} European Sees bow to the Primate of ${capName}!`;
     document.getElementById('victory-stats').innerHTML = `
       <div><strong>Rounds:</strong> ${this.state.round}</div>
       <div><strong>Brawls Won:</strong> ${winner.brawlsWon}</div>

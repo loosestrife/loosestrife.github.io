@@ -78,7 +78,7 @@ export const INITIAL_PRIMATES = [
   {
     id: 'cranky',
     name: 'Cranky Kong',
-    title: 'Patriarch of Constantinople',
+    title: 'Primate of Constantinople',
     color: 'gold',
     startSee: 'constantinople',
     sprite: 'assets/sprites/cranky_kong.png',
@@ -97,7 +97,7 @@ export const INITIAL_PRIMATES = [
   {
     id: 'diddy',
     name: 'Diddy Kong',
-    title: 'Archbishop of Canterbury',
+    title: 'Primate of Canterbury',
     color: 'green',
     startSee: 'canterbury',
     sprite: 'assets/sprites/diddy_kong.png',
@@ -116,7 +116,7 @@ export const INITIAL_PRIMATES = [
   {
     id: 'dixie',
     name: 'Dixie Kong',
-    title: 'Archbishop of Uppsala',
+    title: 'Primate of Uppsala',
     color: 'purple',
     startSee: 'uppsala',
     sprite: 'assets/sprites/dixie_kong.png',
